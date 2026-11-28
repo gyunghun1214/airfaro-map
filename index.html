@@ -549,7 +549,8 @@ function exampleStatus() {
 
 // ---------------------------------------------------------------- 모드 · 지점 위치
 let mode = 'example';          // 'real' (서버 있음) 또는 'example'
-let serverOk = false, forceExample = false, lastReal = null, realErr = '';
+// 주소 끝에 ?mode=example 을 붙이면 처음부터 예시 모드로 열려요 (발표 QR용). '실제 관측으로 돌아가기' 단추는 그대로 써요
+let serverOk = false, forceExample = new URLSearchParams(location.search).get('mode') === 'example', lastReal = null, realErr = '';
 let selected = store('airfaro.sel') || 'site-01';
 let editing = false;
 let localPos = null;           // 예시 모드에서 옮긴 위치 (이 브라우저에만)
